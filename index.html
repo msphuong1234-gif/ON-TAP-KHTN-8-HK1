@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>50 câu trắc nghiệm KHTN 8</title>
+<style>
+:root{
+  --bg:#eef4f3; --card:#ffffff; --ink:#16302c; --muted:#5a716c; --line:#d5e2df;
+  --teal:#0e7c6f; --teal-soft:#dff2ee; --amber:#b97a12; --amber-soft:#fdf0d8;
+  --violet:#6a4fb5; --violet-soft:#ebe5fa; --good:#177245; --good-soft:#dcf2e4;
+  --bad:#b3261e; --bad-soft:#fbe3e1; --shadow:0 2px 14px rgba(18,60,54,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101a18; --card:#1a2724; --ink:#e6f0ed; --muted:#9db4ae; --line:#2e423d;
+    --teal:#3ec9b6; --teal-soft:#173a35; --amber:#e8b45a; --amber-soft:#3a2f18;
+    --violet:#b39df0; --violet-soft:#2c2547; --good:#5fd68f; --good-soft:#173a28;
+    --bad:#ff9d97; --bad-soft:#40201e; --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.55rem;line-height:1.25;margin:6px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;line-height:1.55}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  padding:8px 16px;font-weight:600}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){button.on{color:#0b1714}}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:.98rem}
+.stats b{font-size:1.15rem}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:16px;margin-bottom:14px;scroll-margin-top:16px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.tag.vatli{background:var(--teal-soft);color:var(--teal)}
+.tag.hoa{background:var(--amber-soft);color:var(--amber)}
+.tag.sinh{background:var(--violet-soft);color:var(--violet)}
+.qtext{font-size:1.05rem;font-weight:600;line-height:1.55;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border-radius:12px;
+  padding:11px 13px;line-height:1.45;font-weight:500;width:100%}
+.opt .letter{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.right .letter{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.explain{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;line-height:1.6}
+.explain.show{display:block}
+.explain.ok{background:var(--good-soft)}
+.explain.no{background:var(--bad-soft)}
+.explain b.verdict{display:block;margin-bottom:4px}
+#wrongPanel h2{font-size:1.1rem;margin:0 0 8px}
+#wrongList{margin:0;padding-left:20px;line-height:1.7}
+#wrongList a{color:var(--teal);font-weight:600;padding:6px 2px;display:inline-block}
+.empty{color:var(--muted);margin:0;line-height:1.6}
+footer{color:var(--muted);font-size:.88rem;line-height:1.6;text-align:center;margin-top:24px}
+sub,sup{font-size:.72em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>50 câu trắc nghiệm KHTN 8 — Ôn cuối học kì I</h1>
+  <p class="sub">Bám đề cương ôn tập: Vật lí 18 câu (áp lực, áp suất, áp suất chất lỏng và khí quyển),
+  Hoá học 16 câu (dung dịch, phản ứng hoá học), Sinh học 16 câu (máu, hô hấp, bài tiết, thần kinh).
+  Bấm vào phương án để xem đúng/sai và lời giải thích.</p>
+
+  <section class="panel" aria-label="Chọn phân môn và tiến độ">
+    <div class="filters" id="filters">
+      <button type="button" data-mode="all" class="on">Cả bộ · 50 câu</button>
+      <button type="button" data-mode="vatli">Vật lí · 18 câu</button>
+      <button type="button" data-mode="hoa">Hoá học · 16 câu</button>
+      <button type="button" data-mode="sinh">Sinh học · 16 câu</button>
+    </div>
+    <div class="stats">
+      <span>Tiến độ: <b id="stDone">0/50</b> câu</span>
+      <span>Đúng: <b id="stRight">0</b></span>
+      <span>Sai: <b id="stWrong">0</b></span>
+      <span>Điểm: <b id="stScore">—</b></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <div class="actions">
+      <button type="button" id="btnWrong">Làm lại câu sai</button>
+      <button type="button" id="btnReset">Làm lại từ đầu</button>
+    </div>
+  </section>
+
+  <main id="list"></main>
+
+  <section class="panel" id="wrongPanel" aria-label="Danh sách câu sai">
+    <h2>Câu làm sai</h2>
+    <p class="empty" id="wrongEmpty">Chưa có câu sai nào. Làm bài xong, các câu sai sẽ hiện ở đây để ôn lại.</p>
+    <ol id="wrongList"></ol>
+  </section>
+
+  <footer>Ôn tập KHTN 8 học kì I · SGK Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+var QUESTIONS = [
+/* ---------- VẬT LÍ (18 câu) ---------- */
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Áp lực là gì?",
+ o:["Lực kéo có phương song song với mặt bị kéo","Lực ép có phương vuông góc với mặt bị ép","Lực hút của Trái Đất tác dụng lên mọi vật","Lực ma sát xuất hiện khi hai mặt tiếp xúc"],a:1,
+ e:"Áp lực là lực ép có phương vuông góc với mặt bị ép, ví dụ lực của thùng hàng ép lên mặt sàn."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Công thức tính áp suất p, với F là áp lực và S là diện tích bị ép, là:",
+ o:["p = F · S","p = S / F","p = F + S","p = F / S"],a:3,
+ e:"Áp suất được tính bằng độ lớn của áp lực trên một đơn vị diện tích bị ép: p = F/S."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Đơn vị của áp suất là paxcan (Pa). 1 Pa bằng:",
+ o:["1 N/m²","1 N · m","1 N/m","1 m²/N"],a:0,
+ e:"1 Pa = 1 N/m², tức áp lực 1 N tác dụng lên diện tích bị ép 1 m²."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Muốn làm tăng áp suất tác dụng lên một bề mặt, ta cần:",
+ o:["Giảm áp lực và tăng diện tích mặt bị ép","Giảm cả áp lực và diện tích mặt bị ép","Tăng áp lực và giảm diện tích mặt bị ép","Tăng cả áp lực và diện tích mặt bị ép"],a:2,
+ e:"Từ p = F/S: tăng áp lực F và giảm diện tích bị ép S đều làm áp suất tăng."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Muốn làm giảm áp suất tác dụng lên một bề mặt, ta cần:",
+ o:["Giảm áp lực và tăng diện tích mặt bị ép","Tăng áp lực và giảm diện tích mặt bị ép","Tăng áp lực, giữ nguyên diện tích bị ép","Giảm diện tích bị ép, giữ nguyên áp lực"],a:0,
+ e:"Từ p = F/S: giảm áp lực F và tăng diện tích bị ép S đều làm áp suất giảm."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Vì sao móng nhà phải xây rộng bản hơn tường nhà?",
+ o:["Để tăng áp lực của nhà tác dụng lên mặt đất","Để giảm diện tích mặt đất phải chịu lực ép","Để tăng diện tích tiếp xúc, giảm áp suất lên đất","Để tăng trọng lượng của toàn bộ ngôi nhà lên"],a:2,
+ e:"Móng rộng làm tăng diện tích bị ép S, nên áp suất p = F/S lên mặt đất giảm, nhà ít bị lún."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Khi đóng đinh vào tường, ta đóng mũi đinh vào tường mà không đóng mũ đinh vì:",
+ o:["Mũi đinh có diện tích lớn nên áp suất nhỏ hơn","Mũi đinh nhọn, diện tích nhỏ nên áp suất lớn, dễ xuyên","Mũi đinh giúp giảm áp lực của búa khi đóng","Mũi đinh tạo ma sát lớn với tường khi đóng"],a:1,
+ e:"Cùng một áp lực, mũi đinh nhọn có diện tích tiếp xúc rất nhỏ nên áp suất rất lớn, đinh xuyên vào tường dễ dàng."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Xe tăng nặng hơn ô tô nhiều nhưng vẫn đi được trên đất bùn, đất mềm vì:",
+ o:["Xe tăng có trọng lượng lớn hơn ô tô rất nhiều","Bánh xích làm giảm diện tích tiếp xúc với đất","Bánh xích làm tăng áp suất tác dụng lên đất","Bản xích rộng, diện tích tiếp xúc lớn nên áp suất nhỏ"],a:3,
+ e:"Bản xích có diện tích tiếp xúc lớn với mặt đất nên áp suất lên đất nhỏ, xe tăng không bị lún sâu."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Lưỡi dao càng sắc thì cắt càng dễ. Cách giải thích đúng là:",
+ o:["Lưỡi sắc làm tăng diện tích tiếp xúc khi cắt","Lưỡi sắc làm giảm lực tay cần dùng khi cắt","Lưỡi sắc có diện tích tiếp xúc nhỏ, áp suất lớn","Lưỡi sắc làm dao nặng hơn nên cắt dễ hơn"],a:2,
+ e:"Lưỡi dao sắc có diện tích tiếp xúc với vật cắt rất nhỏ, nên cùng một lực tay sẽ tạo áp suất lớn. Tương tự, giày đế rộng giúp đi trên tuyết không bị lún vì làm giảm áp suất."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Một áp lực F = 600 N tác dụng lên diện tích bị ép S = 0,3 m². Áp suất gây ra là:",
+ o:["2 000 Pa","200 Pa","180 Pa","20 000 Pa"],a:0,
+ e:"p = F/S = 600 / 0,3 = 2 000 Pa."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Một áp lực F = 500 N gây ra áp suất p = 2 500 Pa. Diện tích mặt bị ép là:",
+ o:["2 m²","0,5 m²","1 250 m²","0,2 m²"],a:3,
+ e:"Từ p = F/S suy ra S = F/p = 500 / 2 500 = 0,2 m²."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Một người có trọng lượng 500 N đứng một chân trên mặt sàn, diện tích tiếp xúc của một bàn chân là 0,025 m². Áp suất của người lên mặt sàn là:",
+ o:["2 000 Pa","20 000 Pa","12 500 Pa","50 000 Pa"],a:1,
+ e:"p = F/S = 500 / 0,025 = 20 000 Pa."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Người ở câu trên (trọng lượng 500 N, diện tích một bàn chân 0,025 m²) đứng cả hai chân trên mặt sàn. Áp suất của người lên mặt sàn lúc này là:",
+ o:["10 000 Pa","20 000 Pa","5 000 Pa","25 000 Pa"],a:0,
+ e:"Diện tích tiếp xúc hai chân: S = 2 × 0,025 = 0,05 m². p = 500 / 0,05 = 10 000 Pa, bằng một nửa khi đứng một chân."},
+{s:"vatli",t:"Vật lí · Bài 15. Áp suất trên một bề mặt",q:"Một áp lực F = 200 N tác dụng lên diện tích bị ép S = 100 cm². Áp suất gây ra là:",
+ o:["200 Pa","2 000 Pa","20 000 Pa","200 000 Pa"],a:2,
+ e:"Đổi 100 cm² = 0,01 m². p = F/S = 200 / 0,01 = 20 000 Pa."},
+{s:"vatli",t:"Vật lí · Bài 16. Áp suất chất lỏng. Áp suất khí quyển",q:"Chất lỏng gây áp suất lên đáy bình, thành bình và các vật ở trong lòng nó như thế nào?",
+ o:["Chỉ gây áp suất lên đáy bình, theo hướng xuống","Chỉ gây áp suất lên thành bình, theo hướng ngang","Chỉ gây áp suất theo hướng thẳng đứng xuống dưới","Gây áp suất theo mọi phương, càng sâu càng lớn"],a:3,
+ e:"Chất lỏng gây áp suất theo mọi phương lên đáy bình, thành bình và các vật trong lòng nó; vật ở càng sâu, áp suất chất lỏng tác dụng lên vật càng lớn."},
+{s:"vatli",t:"Vật lí · Bài 16. Áp suất chất lỏng. Áp suất khí quyển",q:"Áp suất tác dụng vào chất lỏng đựng trong bình kín được truyền đi như thế nào? Ứng dụng của hiện tượng này là:",
+ o:["Giảm dần theo mọi hướng; ứng dụng làm phanh xe đạp","Nguyên vẹn theo mọi hướng; ứng dụng máy nén thuỷ lực","Chỉ truyền theo hướng xuống; ứng dụng làm ống hút","Chỉ truyền theo hướng ngang; ứng dụng làm bình tưới"],a:1,
+ e:"Áp suất tác dụng vào chất lỏng được chất lỏng truyền đi nguyên vẹn theo mọi hướng — nguyên lí của máy nén thuỷ lực (kích thuỷ lực)."},
+{s:"vatli",t:"Vật lí · Bài 16. Áp suất chất lỏng. Áp suất khí quyển",q:"Áp suất khí quyển tác dụng lên mọi vật theo mọi phương. Khi càng lên cao (ví dụ leo lên đỉnh núi), áp suất khí quyển:",
+ o:["Càng tăng vì không khí ở trên cao đặc hơn","Không thay đổi ở mọi độ cao khác nhau","Càng giảm vì lớp không khí phía trên mỏng dần","Giảm ngay về 0 chỉ sau vài mét độ cao"],a:2,
+ e:"Càng lên cao, lớp không khí bao quanh phía trên càng mỏng nên áp suất khí quyển càng giảm."},
+{s:"vatli",t:"Vật lí · Bài 16. Áp suất chất lỏng. Áp suất khí quyển",q:"Hút hết không khí trong hộp sữa giấy, hộp bị bẹp lại. Nguyên nhân là:",
+ o:["Áp suất khí quyển bên ngoài lớn hơn áp suất bên trong hộp","Áp suất khí quyển bên trong hộp lớn hơn bên ngoài hộp","Không khí bên ngoài hộp bị hút hết vào trong hộp","Hộp sữa bị bẹp do trọng lượng của không khí đè xuống"],a:0,
+ e:"Khi hút bớt không khí, áp suất bên trong hộp giảm, áp suất khí quyển bên ngoài lớn hơn ép hộp bẹp lại. Ống hút uống nước cũng nhờ áp suất khí quyển đẩy nước lên miệng."},
+/* ---------- HOÁ HỌC (16 câu) ---------- */
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Dung dịch là:",
+ o:["Hỗn hợp không đồng nhất của chất rắn và nước","Một chất nguyên chất ở trạng thái lỏng hoàn toàn","Hỗn hợp của hai chất rắn trộn lẫn với nhau","Hỗn hợp đồng nhất của chất tan và dung môi"],a:3,
+ e:"Dung dịch là hỗn hợp đồng nhất của chất tan và dung môi, ví dụ nước muối là dung dịch của muối ăn (chất tan) trong nước (dung môi)."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Hoà tan muối ăn vào nước được dung dịch nước muối. Trong dung dịch này:",
+ o:["Muối ăn là dung môi, nước là chất tan","Muối ăn là chất tan, nước là dung môi","Cả muối ăn và nước đều là chất tan","Cả muối ăn và nước đều là dung môi"],a:1,
+ e:"Chất bị hoà tan là chất tan (muối ăn), chất dùng để hoà tan là dung môi (nước)."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Độ tan (S) của một chất trong nước ở một nhiệt độ xác định là:",
+ o:["Số gam chất đó tan trong 100 g nước tạo dung dịch bão hoà","Số gam chất đó tan trong 100 g dung dịch bão hoà","Số mol chất đó tan trong 1 lít dung dịch bão hoà","Số gam chất đó tan trong 1 lít nước tạo dung dịch bão hoà"],a:0,
+ e:"Độ tan S là số gam chất tan trong 100 g nước để tạo thành dung dịch bão hoà ở nhiệt độ xác định; S = (m<sub>chất tan</sub> / m<sub>nước</sub>) × 100."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Ở 25 °C, 250 g nước hoà tan tối đa 80 g KNO<sub>3</sub> thì được dung dịch bão hoà. Độ tan của KNO<sub>3</sub> ở 25 °C là:",
+ o:["25 g/100 g nước","30 g/100 g nước","32 g/100 g nước","80 g/100 g nước"],a:2,
+ e:"S = (m<sub>chất tan</sub> / m<sub>nước</sub>) × 100 = (80 / 250) × 100 = 32 g/100 g nước."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Công thức tính nồng độ phần trăm (C%) của dung dịch là:",
+ o:["C% = (m<sub>dung dịch</sub> / m<sub>chất tan</sub>) × 100%","C% = (m<sub>chất tan</sub> / m<sub>dung dịch</sub>) × 100%","C% = (n<sub>chất tan</sub> / V<sub>dung dịch</sub>) × 100%","C% = (m<sub>chất tan</sub> / m<sub>dung môi</sub>) × 100%"],a:1,
+ e:"C% = (m<sub>chất tan</sub> / m<sub>dung dịch</sub>) × 100%, trong đó m<sub>dung dịch</sub> = m<sub>chất tan</sub> + m<sub>dung môi</sub>."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Hoà tan 15 g NaCl vào 85 g nước. Nồng độ phần trăm của dung dịch thu được là:",
+ o:["10%","12,5%","17,6%","15%"],a:3,
+ e:"m<sub>dung dịch</sub> = 15 + 85 = 100 g. C% = (15 / 100) × 100% = 15%."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Một dung dịch đường nồng độ 20% chứa 40 g đường. Khối lượng dung dịch đường là:",
+ o:["200 g","60 g","80 g","800 g"],a:0,
+ e:"Từ C% = (m<sub>chất tan</sub> / m<sub>dung dịch</sub>) × 100% suy ra m<sub>dung dịch</sub> = (40 × 100) / 20 = 200 g."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Công thức tính nồng độ mol (C<sub>M</sub>) của dung dịch, với n là số mol chất tan và V là thể tích dung dịch (lít), là:",
+ o:["C<sub>M</sub> = n · V","C<sub>M</sub> = V / n","C<sub>M</sub> = n / V","C<sub>M</sub> = m / V"],a:2,
+ e:"C<sub>M</sub> = n/V, đơn vị mol/lít (kí hiệu M). Thể tích dung dịch phải đổi ra lít."},
+{s:"hoa",t:"Hoá học · Bài 4. Dung dịch và nồng độ",q:"Hoà tan 0,5 mol chất tan vào nước được 2 lít dung dịch. Nồng độ mol của dung dịch là:",
+ o:["1 M","0,5 M","0,2 M","0,25 M"],a:3,
+ e:"C<sub>M</sub> = n/V = 0,5 / 2 = 0,25 M."},
+{s:"hoa",t:"Hoá học · Mol và tính theo phương trình hoá học",q:"Số mol của 8 g NaOH (khối lượng mol M = 40 g/mol) là:",
+ o:["0,2 mol","0,5 mol","2 mol","320 mol"],a:0,
+ e:"n = m/M = 8 / 40 = 0,2 mol. Ngược lại, khối lượng m = n · M."},
+{s:"hoa",t:"Hoá học · Phương trình hoá học",q:"Các bước lập phương trình hoá học theo đúng thứ tự là:",
+ o:["Cân bằng số nguyên tử → viết sơ đồ phản ứng → viết PTHH","Viết sơ đồ phản ứng → cân bằng số nguyên tử mỗi nguyên tố → viết PTHH","Viết PTHH → viết sơ đồ phản ứng → cân bằng số nguyên tử","Cân bằng số nguyên tử → viết PTHH → viết sơ đồ phản ứng"],a:1,
+ e:"Bước 1: viết sơ đồ phản ứng (công thức chất tham gia → sản phẩm). Bước 2: cân bằng số nguyên tử của mỗi nguyên tố bằng hệ số. Bước 3: viết phương trình hoá học."},
+{s:"hoa",t:"Hoá học · Định luật bảo toàn khối lượng",q:"Nội dung định luật bảo toàn khối lượng là:",
+ o:["Tổng khối lượng sản phẩm luôn lớn hơn chất tham gia","Tổng khối lượng sản phẩm luôn nhỏ hơn chất tham gia","Tổng khối lượng sản phẩm bằng tổng khối lượng chất tham gia","Khối lượng chỉ được bảo toàn với chất ở trạng thái rắn"],a:2,
+ e:"Trong một phản ứng hoá học, tổng khối lượng các sản phẩm bằng tổng khối lượng các chất tham gia phản ứng."},
+{s:"hoa",t:"Hoá học · Định luật bảo toàn khối lượng",q:"Đốt cháy hoàn toàn 12 g carbon (C) trong oxygen (O<sub>2</sub>) thu được 44 g carbon dioxide (CO<sub>2</sub>). Khối lượng oxygen đã phản ứng là:",
+ o:["32 g","44 g","56 g","12 g"],a:0,
+ e:"Theo định luật bảo toàn khối lượng: m<sub>C</sub> + m<sub>O<sub>2</sub></sub> = m<sub>CO<sub>2</sub></sub> nên m<sub>O<sub>2</sub></sub> = 44 − 12 = 32 g."},
+{s:"hoa",t:"Hoá học · Hiệu suất phản ứng",q:"Một phản ứng theo lí thuyết thu được 50 g sản phẩm, thực tế chỉ thu được 40 g. Hiệu suất của phản ứng là:",
+ o:["40%","50%","90%","80%"],a:3,
+ e:"H = (m<sub>thực tế</sub> / m<sub>lí thuyết</sub>) × 100% = (40 / 50) × 100% = 80%."},
+{s:"hoa",t:"Hoá học · Phương trình hoá học",q:"Phương trình hoá học 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O cho biết tỉ lệ số mol H<sub>2</sub> : O<sub>2</sub> : H<sub>2</sub>O là:",
+ o:["2 : 1 : 1","2 : 1 : 2","1 : 2 : 2","2 : 2 : 1"],a:1,
+ e:"Hệ số trong phương trình cho biết tỉ lệ số phân tử, cũng là tỉ lệ số mol của các chất: 2 mol H<sub>2</sub> phản ứng với 1 mol O<sub>2</sub> tạo 2 mol H<sub>2</sub>O."},
+{s:"hoa",t:"Hoá học · Tính theo phương trình hoá học",q:"Cho phản ứng Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>. Cho 0,2 mol Zn phản ứng hết với dung dịch HCl dư. Thể tích khí H<sub>2</sub> thu được ở điều kiện chuẩn (1 mol khí chiếm 24,79 lít) là:",
+ o:["2,479 lít","24,79 lít","4,958 lít","9,916 lít"],a:2,
+ e:"Theo phương trình, n<sub>H<sub>2</sub></sub> = n<sub>Zn</sub> = 0,2 mol. V = n × 24,79 = 0,2 × 24,79 = 4,958 lít."},
+/* ---------- SINH HỌC (16 câu) ---------- */
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Huyết tương có chức năng:",
+ o:["Duy trì máu ở trạng thái lỏng, vận chuyển các chất","Vận chuyển oxygen và carbon dioxide trong máu","Tham gia bảo vệ cơ thể chống tác nhân gây bệnh","Đóng vai trò quan trọng trong quá trình đông máu"],a:0,
+ e:"Huyết tương là phần lỏng của máu, duy trì máu ở trạng thái lỏng để lưu thông và vận chuyển chất dinh dưỡng, các chất cần thiết và chất thải."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Hồng cầu có chức năng:",
+ o:["Duy trì máu ở trạng thái lỏng, vận chuyển các chất","Tham gia bảo vệ cơ thể chống tác nhân gây bệnh","Đóng vai trò quan trọng trong quá trình đông máu","Vận chuyển oxygen và carbon dioxide trong máu"],a:3,
+ e:"Hồng cầu chứa huyết sắc tố (hemoglobin) giúp vận chuyển oxygen từ phổi đến tế bào và carbon dioxide từ tế bào về phổi."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Bạch cầu có chức năng:",
+ o:["Vận chuyển oxygen và carbon dioxide trong máu","Duy trì máu ở trạng thái lỏng, vận chuyển các chất","Tham gia bảo vệ cơ thể chống tác nhân gây bệnh","Đóng vai trò quan trọng trong quá trình đông máu"],a:2,
+ e:"Bạch cầu tham gia bảo vệ cơ thể, chống lại các tác nhân gây bệnh xâm nhập."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Tiểu cầu có chức năng:",
+ o:["Vận chuyển oxygen và carbon dioxide trong máu","Đóng vai trò quan trọng trong quá trình đông máu","Tham gia bảo vệ cơ thể chống tác nhân gây bệnh","Duy trì máu ở trạng thái lỏng, vận chuyển các chất"],a:1,
+ e:"Tiểu cầu có vai trò quan trọng trong quá trình đông máu, giúp bịt vết thương và hạn chế mất máu."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Bệnh thiếu máu là tình trạng:",
+ o:["Tăng số lượng hồng cầu và huyết sắc tố trong máu","Tăng số lượng bạch cầu và tiểu cầu trong máu","Giảm lượng huyết tương, máu trở nên đặc hơn","Giảm số lượng hồng cầu hoặc huyết sắc tố (hemoglobin)"],a:3,
+ e:"Thiếu máu là tình trạng giảm số lượng hồng cầu hoặc giảm huyết sắc tố (hemoglobin), làm máu vận chuyển oxygen kém."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Thói quen ăn uống nào làm tăng nguy cơ mắc bệnh huyết áp cao?",
+ o:["Ăn nhiều muối, nhiều đường và thức ăn nhiều chất béo","Ăn nhiều rau xanh, trái cây và uống đủ nước mỗi ngày","Ăn nhạt, hạn chế đồ chiên rán và thức ăn nhanh","Ăn đúng bữa, khẩu phần cân đối các nhóm chất"],a:0,
+ e:"Chế độ ăn nhiều đường, nhiều muối và thức ăn chứa nhiều chất béo là nguyên nhân gây huyết áp cao; ngoài ra huyết áp còn tăng khi luyện tập thể thao, tức giận hay bị sốt."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Bệnh xơ vữa động mạch hình thành khi:",
+ o:["Lượng hồng cầu tăng cao làm máu đặc và khó lưu thông","Cholesterol trong máu cao kết hợp Ca<sup>2+</sup> ngấm vào thành mạch, làm hẹp lòng mạch","Lượng bạch cầu giảm làm thành mạch yếu và dễ bị vỡ","Huyết tương giảm làm mạch máu co lại, hẹp lòng mạch"],a:1,
+ e:"Khi hàm lượng cholesterol trong máu cao kết hợp với Ca<sup>2+</sup> ngấm vào thành mạch, lòng mạch bị hẹp và xơ vữa, có thể dẫn đến tắc mạch."},
+{s:"sinh",t:"Sinh học · Bài 34. Hệ hô hấp ở người",q:"Đường dẫn khí có chức năng:",
+ o:["Trao đổi oxygen và carbon dioxide với máu trong mao mạch","Lọc máu, tạo nước tiểu và thải chất cặn ra ngoài","Dẫn khí ra vào phổi, ngăn bụi, làm ẩm và làm ấm không khí","Bơm máu đi nuôi cơ thể và đưa máu trở về tim"],a:2,
+ e:"Đường dẫn khí dẫn khí ra và vào phổi, ngăn bụi, làm ẩm, làm ấm không khí vào phổi và bảo vệ phổi khỏi các tác nhân có hại."},
+{s:"sinh",t:"Sinh học · Bài 34. Hệ hô hấp ở người",q:"Phổi thực hiện chức năng trao đổi khí (oxygen và carbon dioxide) giữa môi trường ngoài và máu diễn ra ở:",
+ o:["Phế nang và mao mạch bao quanh phế nang","Khí quản và các nhánh phế quản trong phổi","Khoang mũi và họng, nơi không khí đi vào","Thanh quản, nơi phát ra tiếng nói của người"],a:0,
+ e:"Trao đổi khí diễn ra ở phế nang: oxygen từ phế nang vào máu trong mao mạch phổi, carbon dioxide từ máu ra phế nang để thải ra ngoài."},
+{s:"sinh",t:"Sinh học · Bài 34. Hệ hô hấp ở người",q:"Nhóm bệnh nào sau đây đều là bệnh về phổi, đường hô hấp?",
+ o:["Viêm họng, viêm dạ dày, viêm phổi, lao phổi","Viêm phế quản, viêm gan, viêm họng, lao phổi","Viêm phổi, viêm thận, viêm phế quản, viêm họng","Viêm họng, viêm phế quản, viêm phổi, lao phổi"],a:3,
+ e:"Một số bệnh về phổi, đường hô hấp thường gặp: viêm họng, viêm phế quản, viêm phổi, lao phổi…"},
+{s:"sinh",t:"Sinh học · Bài 34. Hệ hô hấp ở người",q:"Biện pháp nào giúp bảo vệ hệ hô hấp khỏi các tác nhân có hại?",
+ o:["Hút thuốc lá nơi thoáng gió để khói bay đi nhanh","Đeo khẩu trang nơi nhiều bụi, không hút thuốc lá, trồng nhiều cây xanh","Đóng kín cửa cả ngày, không cần thông gió phòng ở","Làm việc nơi nhiều bụi mà không cần đeo khẩu trang"],a:1,
+ e:"Bảo vệ hệ hô hấp: trồng nhiều cây xanh, hạn chế thiết bị thải khí độc, không hút thuốc lá, vệ sinh cá nhân và môi trường, đeo khẩu trang khi lao động nơi nhiều bụi, khi đi đường, ở nơi công cộng."},
+{s:"sinh",t:"Sinh học · Bài 37. Hệ thần kinh và các giác quan",q:"Hệ thần kinh ở người gồm hai bộ phận là:",
+ o:["Trung ương gồm dây thần kinh và hạch thần kinh; ngoại biên gồm não bộ và tuỷ sống","Trung ương gồm não bộ và dây thần kinh; ngoại biên gồm tuỷ sống và hạch thần kinh","Trung ương gồm não bộ và tuỷ sống; ngoại biên gồm dây thần kinh và hạch thần kinh","Trung ương gồm não bộ và hạch thần kinh; ngoại biên gồm tuỷ sống và dây thần kinh"],a:2,
+ e:"Bộ phận trung ương gồm não bộ và tuỷ sống; bộ phận ngoại biên gồm các dây thần kinh và hạch thần kinh."},
+{s:"sinh",t:"Sinh học · Bài 37. Hệ thần kinh và các giác quan",q:"Chức năng của hệ thần kinh ở người là:",
+ o:["Vận chuyển oxygen, chất dinh dưỡng đến các tế bào","Trao đổi khí giữa cơ thể với môi trường bên ngoài","Lọc máu, tạo nước tiểu và thải chất cặn ra ngoài","Điều khiển, điều hoà, phối hợp hoạt động các cơ quan thành thể thống nhất"],a:3,
+ e:"Hệ thần kinh điều khiển, điều hoà và phối hợp hoạt động của các cơ quan, hệ cơ quan trong cơ thể thành một thể thống nhất."},
+{s:"sinh",t:"Sinh học · Bài 37. Hệ thần kinh và các giác quan",q:"Nicotine trong thuốc lá, ethanol trong rượu và các chất ma tuý gây hại cho hệ thần kinh vì chúng:",
+ o:["Làm cơ thể phụ thuộc, thèm nhớ chất đó và tổn thương hệ thần kinh","Giúp hệ thần kinh hoạt động tốt hơn và tăng trí nhớ lâu dài","Chỉ ảnh hưởng tạm thời, không gây phụ thuộc cho cơ thể","Bảo vệ tế bào thần kinh khỏi các tác nhân gây hại"],a:0,
+ e:"Các chất gây nghiện làm thay đổi chức năng bình thường của cơ thể, khiến cơ thể phụ thuộc, thèm nhớ chất đó, gây tổn thương hệ thần kinh, giảm sức khoẻ và dẫn đến các tệ nạn xã hội."},
+{s:"sinh",t:"Sinh học · Bài 35. Hệ bài tiết ở người",q:"Để bảo vệ hệ bài tiết nước tiểu, cần thực hiện thói quen nào? Vì sao không nên nhịn tiểu lâu?",
+ o:["Uống thật ít nước để giảm số lần đi tiểu; nhịn tiểu giúp bàng quang khoẻ hơn","Nhịn tiểu lâu để rèn luyện bàng quang; nhịn tiểu không gây hại gì","Giữ vệ sinh, ăn uống hợp lí, uống đủ nước, đi tiểu ngay khi muốn; nhịn lâu gây nhiễm trùng đường tiết niệu, tổn thương bàng quang và thận","Ăn nhiều muối, uống ít nước; nhịn tiểu giúp thận lọc máu tốt hơn"],a:2,
+ e:"Cần giữ vệ sinh cơ thể và hệ bài tiết, khẩu phần ăn uống hợp lí, uống đủ nước, đi tiểu ngay khi muốn. Nhịn tiểu lâu khiến nước tiểu ứ đọng, tăng nguy cơ nhiễm trùng đường tiết niệu, tổn thương bàng quang và ảnh hưởng xấu đến thận."},
+{s:"sinh",t:"Sinh học · Bài 33. Máu và hệ tuần hoàn",q:"Ở người bình thường có khoảng 75 ml máu/kg cơ thể. Một người có khối lượng cơ thể 50 kg thì thể tích máu trong cơ thể khoảng:",
+ o:["2,5 lít","3,75 lít","5,0 lít","7,5 lít"],a:1,
+ e:"Thể tích máu = 75 × 50 = 3 750 ml = 3,75 lít."}
+];
+
+var LETTERS = ["A","B","C","D"];
+var answers = {};           /* index -> chosen option */
+var mode = "all";           /* all | vatli | hoa | sinh */
+var wrongSet = null;        /* null = normal; array of indices = redo-wrong mode */
+
+function visibleIndices(){
+  if (wrongSet) return wrongSet.slice();
+  var out = [];
+  for (var i=0;i<QUESTIONS.length;i++)
+    if (mode==="all" || QUESTIONS[i].s===mode) out.push(i);
+  return out;
+}
+
+function render(){
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var vis = visibleIndices();
+  vis.forEach(function(idx, pos){
+    var q = QUESTIONS[idx];
+    var card = document.createElement("article");
+    card.className = "q"; card.id = "q"+idx;
+    var html = '<span class="tag '+q.s+'">'+q.t+'</span>'
+      + '<p class="qtext">Câu '+(idx+1)+'. '+q.q+'</p><div class="opts">';
+    q.o.forEach(function(opt, j){
+      html += '<button type="button" class="opt" data-q="'+idx+'" data-o="'+j+'">'
+        + '<span class="letter">'+LETTERS[j]+'</span><span>'+opt+'</span></button>';
+    });
+    html += '</div><div class="explain" id="ex'+idx+'"></div>';
+    card.innerHTML = html;
+    list.appendChild(card);
+    if (answers[idx] !== undefined) paint(idx);
+  });
+  list.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = +btn.getAttribute("data-q");
+      if (answers[idx] !== undefined) return;
+      answers[idx] = +btn.getAttribute("data-o");
+      paint(idx); updateStats();
+    });
+  });
+  updateStats();
+}
+
+function paint(idx){
+  var q = QUESTIONS[idx], chosen = answers[idx];
+  var card = document.getElementById("q"+idx);
+  if (!card) return;
+  card.querySelectorAll(".opt").forEach(function(btn){
+    var j = +btn.getAttribute("data-o");
+    btn.disabled = true;
+    if (j === q.a) btn.classList.add("right");
+    else if (j === chosen) btn.classList.add("wrong");
+  });
+  var ex = document.getElementById("ex"+idx);
+  var ok = chosen === q.a;
+  ex.className = "explain show " + (ok ? "ok" : "no");
+  ex.innerHTML = '<b class="verdict">'+(ok ? "✓ Đúng!" : "✗ Chưa đúng. Đáp án đúng là "+LETTERS[q.a]+".")+'</b>'+q.e;
+}
+
+function updateStats(){
+  var vis = visibleIndices();
+  var done=0, right=0;
+  vis.forEach(function(idx){
+    if (answers[idx] !== undefined){ done++; if (answers[idx]===QUESTIONS[idx].a) right++; }
+  });
+  document.getElementById("stDone").textContent = done+"/"+vis.length;
+  document.getElementById("stRight").textContent = right;
+  document.getElementById("stWrong").textContent = done-right;
+  document.getElementById("stScore").textContent =
+    done ? (Math.round(right/vis.length*100)/10).toString().replace(".",",")+" / 10" : "—";
+  document.getElementById("barFill").style.width = (vis.length? done/vis.length*100 : 0)+"%";
+  /* wrong list across whole set */
+  var wrong = [];
+  for (var i=0;i<QUESTIONS.length;i++)
+    if (answers[i]!==undefined && answers[i]!==QUESTIONS[i].a) wrong.push(i);
+  var ul = document.getElementById("wrongList");
+  ul.innerHTML = "";
+  document.getElementById("wrongEmpty").style.display = wrong.length ? "none" : "block";
+  wrong.forEach(function(idx){
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#q"+idx;
+    a.textContent = "Câu "+(idx+1)+" — "+QUESTIONS[idx].t;
+    a.addEventListener("click", function(ev){
+      if (!document.getElementById("q"+idx)){
+        ev.preventDefault();
+        wrongSet = null; setMode("all");
+        setTimeout(function(){
+          var el=document.getElementById("q"+idx);
+          if(el) el.scrollIntoView({behavior:"smooth"});
+        },50);
+      }
+    });
+    li.appendChild(a); ul.appendChild(li);
+  });
+}
+
+function setMode(m){
+  mode = m; wrongSet = null;
+  document.querySelectorAll("#filters button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-mode")===m);
+  });
+  render();
+}
+
+document.querySelectorAll("#filters button").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+});
+
+document.getElementById("btnWrong").addEventListener("click", function(){
+  var wrong = [];
+  for (var i=0;i<QUESTIONS.length;i++)
+    if (answers[i]!==undefined && answers[i]!==QUESTIONS[i].a) wrong.push(i);
+  if (!wrong.length){
+    document.getElementById("wrongPanel").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  wrong.forEach(function(idx){ delete answers[idx]; });
+  wrongSet = wrong;
+  document.querySelectorAll("#filters button").forEach(function(b){ b.classList.remove("on"); });
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+document.getElementById("btnReset").addEventListener("click", function(){
+  answers = {};
+  setMode(mode);
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+render();
+</script>
+</body>
+</html>
